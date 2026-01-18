@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rukkamolla Shashidhar Reddy</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23000000%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2250%22 fill=%22%23ffffff%22 text-anchor=%22middle%22 dy=%22.35em%22 font-weight=%22bold%22>RS</text></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23000000%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2250%22 fill=%22%23ffffff%22 text-anchor=%22middle%22 dy=%22.35em%22 font-weight=%22bold%22>RS</text></svg>">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&family=Inter:wght@300;400;500;600&family=Pinyon+Script&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000000",
+                        coral: "#FF8A8A",
+                        lavender: "#C5BFFF",
+                        mint: "#00D8B4",
+                        "background-light": "#F2F0ED",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Anton", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                        script: ["Pinyon Script", "cursive"],
+                        serif: ["Instrument Serif", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "20px",
+                        "xl": "24px",
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        * {
+            cursor: none !important;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            z-index: 99999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+
+        #cursor-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.15s ease-out;
+        }
+
+        #custom-cursor.hover #cursor-img {
+            transform: scale(1.5);
+        }
+
+        #custom-cursor.click #cursor-img {
+            transform: scale(0.8);
+        }
+
+        /* Text cursor fallback for inputs */
+        input:hover,
+        textarea:hover {
+            cursor: text !important;
+        }
+
+        .serif-text {
+            font-family: 'Instrument Serif', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Pause animation on hover */
+        .group:hover .animate-scroll {
+            animation-play-state: paused;
+        }
+
+        /* Tool items expand effect */
+        .animate-scroll span {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .animate-scroll span:hover {
+            transform: scale(1.15) translateY(-8px) rotate(2deg);
+            z-index: 10;
+            position: relative;
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .shadow-brutal:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        /* Colorful capital letters on hover */
+        .colorful-name span {
+            transition: color 0.3s ease;
+        }
+
+        .colorful-name:hover span:nth-child(1) {
+            color: #FF6B6B;
+        }
+
+        /* R - Red */
+        .colorful-name:hover span:nth-child(2) {
+            color: #4ECDC4;
+        }
+
+        /* S - Teal */
+        .colorful-name:hover span:nth-child(3) {
+            color: #95E1D3;
+        }
+
+        /* R - Mint */
+        /* Preloader Styles */
+        /* Powerful Dialog Preloader */
+        /* Money Heist 3D Intro Styles */
+        /* Money Heist Paper Model Intro Styles */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #F8F5EE;
+            /* System Paper Color */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4rem;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .boot-logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 6rem;
+            color: #000;
+            letter-spacing: -2px;
+            /* Subtle breathing animation */
+            animation: boot-breathe 2s ease-in-out infinite;
+        }
+
+        /* Bento Loader Animation */
+        .bento-loader {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8px;
+            /* Slightly wider gap */
+            width: 60px;
+            height: 60px;
+        }
+
+        .bento-box {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            /* Slightly rounder */
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 1);
+            /* Sophisticated Pulse: Opacity + Scale + Border Color */
+            animation: bento-cycle 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            opacity: 0.3;
+            /* Start dim */
+        }
+
+        /* Asymmetric Layout */
+        /* Box 1: Big Left (Spans 2 rows) */
+        .bento-box:nth-child(1) {
+            grid-row: span 2;
+            background: #fff;
+            animation-delay: 0s;
+        }
+
+        /* Box 2: Top Right */
+        .bento-box:nth-child(2) {
+            background: #00D8B4;
+            /* Mint */
+            animation-delay: 0.4s;
+        }
+
+        /* Box 3: Bottom Right */
+        .bento-box:nth-child(3) {
+            background: #FF8A8A;
+            /* Coral */
+            animation-delay: 0.8s;
+        }
+
+        /* Box 4: Hidden/Removed (We only need 3 for this layout, or 4th can be tiny) */
+        .bento-box:nth-child(4) {
+            display: none;
+        }
+
+        @keyframes bento-cycle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.98);
+                border-color: #000;
+            }
+
+            30%,
+            60% {
+                opacity: 1;
+                transform: scale(1);
+                border-color: #000;
+            }
+        }
+
+        @keyframes boot-breathe {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.85;
+                transform: scale(0.98);
+            }
+        }
+
+        /* Mobile Optimization for Boot Screen */
+        @media (max-width: 768px) {
+            .boot-logo {
+                font-size: 4rem;
+                /* Smaller logo on mobile */
+            }
+
+            #boot-screen {
+                gap: 2rem;
+                /* Reduced gap */
+            }
+
+            .bento-loader {
+                width: 50px;
+                /* Slightly smaller loader */
+                height: 50px;
+            }
+        }
+
+        /* Bento Hero Styles */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: white;
+            border: 2px solid black;
+            border-radius: 24px;
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bento-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .bento-card.primary {
+            background: #F2F0ED;
+        }
+
+        .bento-card.mint {
+            background: #00D8B4;
+        }
+
+        .bento-card.coral {
+            background: #FF8A8A;
+        }
+
+        .bento-card.lavender {
+            background: #C5BFFF;
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 1rem;
+            }
+
+            .bento-card {
+                grid-column: span 1 !important;
+            }
+        }
+
+        /* Light Mode Technical Dashboard Footer */
+        .footer-dashboard {
+            background: #F8F5EE;
+            color: #000000;
+            border-top: 2px solid #000000 !important;
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .footer-bg-text {
+            position: absolute;
+            bottom: -50px;
+            right: -20px;
+            font-size: 30vw;
+            line-height: 0.8;
+            font-family: 'Anton', sans-serif;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+        }
+
+        .system-module {
+            border: 2px solid #000000;
+            padding: 1.5rem;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .system-module:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+            background: #F2F0ED;
+        }
+
+        .system-module:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00D8B4;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px rgba(0, 216, 180, 0.5);
+            animation: pulse-mint 2s infinite;
+        }
+
+        @keyframes pulse-mint {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .monospaced {
+            font-family: 'Inter', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <!-- Powerful Dialog Preloader -->
+    <!-- Minimal Preloader -->
+    <!-- MacOS Boot Screen -->
+    <div id="boot-screen">
+        <div class="boot-logo">RS</div>
+        <div class="bento-loader">
+            <div class="bento-box"></div>
+            <div class="bento-box"></div>
+            <div class="bento-box"></div>
+            <div class="bento-box"></div>
+        </div>
+    </div>
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-black/5 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex flex-col group">
+                <span class="text-2xl font-display leading-none tracking-tighter">RS</span>
+                <span class="text-[10px] uppercase tracking-widest font-semibold mt-1">Shashidhar Reddy</span>
+            </a>
+            <div class="hidden md:flex items-center gap-12 text-[11px] font-bold tracking-[0.2em] uppercase">
+                <a class="hover:opacity-50 transition-opacity" href="index.html">HOME</a>
+                <a class="hover:opacity-50 transition-opacity" href="about.html">ABOUT</a>
+                <a class="hover:opacity-50 transition-opacity" href="work.html">PROJECTS</a>
+                <a class="hover:opacity-50 transition-opacity" href="resume.html">RESUME</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a class="bg-black text-white px-8 py-3 text-[11px] font-bold tracking-widest uppercase hover:scale-105 transition-transform active:scale-95 shadow-brutal border-2 border-black"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- Hamburger Removed -->
+        </div>
+    </nav>
+    <main class="relative">
+        <!-- Editorial Hero Section -->
+        <section class="relative min-h-screen py-12 px-6 flex items-center justify-center bg-background-light">
+            <div class="max-w-6xl w-full">
+                <div class="bento-grid">
+                    <!-- Headline Tile -->
+                    <div class="bento-card col-span-12 md:col-span-8 p-10 flex flex-col justify-center space-y-6">
+                        <span
+                            class="inline-block px-4 py-1.5 bg-mint/20 text-mint text-xs font-bold rounded-full border border-mint/30 w-fit uppercase tracking-widest">Available
+                            for Hire</span>
+                        <h1 class="text-5xl md:text-7xl font-display leading-[0.9] tracking-tighter">
+                            I BUILD AI-DRIVEN SYSTEMS <br>
+                            <span class="serif-text italic font-light text-slate-500">THAT AUTOMATE COMPLEXITY.</span>
+                        </h1>
+                        <p class="text-xl text-slate-600 max-w-xl font-medium leading-relaxed">
+                            Computer Science undergraduate specializing in transforming high-level logic into practical,
+                            efficient automation and AI tools.
+                        </p>
+                    </div>
+
+                    <!-- Portrait Tile -->
+                    <div class="bento-card col-span-12 md:col-span-4 aspect-square">
+                        <img alt="Portrait of Rukkamolla Shashidhar Reddy"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                            src="https://res.cloudinary.com/dm4jytitp/image/upload/v1768453797/Image_dnxedk.png" />
+                    </div>
+
+                    <!-- Capability: Python/AI Code -->
+                    <div
+                        class="bento-card col-span-12 md:col-span-4 bg-slate-900 border-slate-700 text-white p-8 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">AI
+                                Integration</span>
+                            <div class="flex gap-1">
+                                <span class="w-3 h-3 rounded-full bg-red-500/50"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/50"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/50"></span>
+                            </div>
+                        </div>
+                        <div class="font-mono text-sm space-y-1 text-mint">
+                            <p><span class="text-purple-400">import</span> google.generativeai</p>
+                            <p><span class="text-purple-400">model</span> = genai.GenerativeModel(<span
+                                    class="text-yellow-200">'gemini-pro'</span>)</p>
+                            <p><span class="text-slate-400"># Transforming raw logic to AI</span></p>
+                            <p><span class="text-purple-400">response</span> = model.generate_content(workflow)</p>
+                        </div>
+                        <p class="text-sm font-bold text-slate-300">Scalable Python backends powered by Gemini.</p>
+                    </div>
+
+                    <!-- Capability: n8n Flow -->
+                    <div class="bento-card col-span-12 md:col-span-5 lavender p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-black">Workflow
+                                Engineering</span>
+                            <span class="material-symbols-rounded text-black animate-pulse">hub</span>
+                        </div>
+                        <div class="flex items-center justify-center py-6">
+                            <svg class="w-48 h-12" viewBox="0 0 200 40">
+                                <circle cx="20" cy="20" r="10" class="fill-black"></circle>
+                                <line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="2"
+                                    stroke-dasharray="4"></line>
+                                <circle cx="90" cy="20" r="14" class="fill-white stroke-black" stroke-width="2">
+                                </circle>
+                                <line x1="110" y1="20" x2="150" y2="20" stroke="black" stroke-width="2"
+                                    stroke-dasharray="4"></line>
+                                <circle cx="170" cy="20" r="10" class="fill-mint"></circle>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-bold text-black/70">n8n specialist automating LinkedIn & internal ops.
+                        </p>
+                    </div>
+
+                    <!-- Capability: Impact -->
+                    <div
+                        class="bento-card col-span-12 md:col-span-3 coral p-8 text-black flex flex-col justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-widest">User Impact</span>
+                        <div class="text-center">
+                            <span class="text-7xl font-display leading-none">70%</span>
+                            <p class="text-xs font-bold uppercase tracking-tighter mt-2">Time Saved in Content Ops</p>
+                        </div>
+                        <p class="text-sm font-bold text-black/60">UX-driven automation results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="max-w-5xl mx-auto px-6 py-24 space-y-32">
+
+            <section class="space-y-16" id="work">
+                <div class="flex items-end justify-between border-b-2 border-black/5 pb-8">
+                    <div class="space-y-2">
+                        <div class="monospaced opacity-40 text-[10px]">Featured.Selection</div>
+                        <h2 class="serif-text text-6xl italic">Selected Work</h2>
+                    </div>
+                    <a class="px-8 py-3 bg-black text-white rounded-full font-bold text-xs uppercase tracking-widest hover:bg-mint hover:text-black transition-all shadow-brutal border-2 border-black"
+                        href="work.html">View Index</a>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-12 items-center">
+                    <!-- Featured 01 -->
+                    <div class="md:col-span-7">
+                        <a href="projects/lumina-dashboard.html"
+                            class="group block relative overflow-hidden rounded-[2rem] border-2 border-black aspect-video shadow-2xl transition-transform duration-700 hover:scale-[1.01]">
+                            <div class="w-full h-full bg-mint/10 flex items-center justify-center p-12">
+                                <span
+                                    class="text-[8rem] filter drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500">🧠</span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm flex items-center justify-center">
+                                <span
+                                    class="px-8 py-3 bg-white text-black font-bold rounded-full shadow-brutal border-2 border-black">View
+                                    Methodology</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="serif-text text-8xl text-black/5 italic select-none">01</div>
+                        <h3 class="serif-text text-4xl italic leading-tight">Learning Path <br> Generator</h3>
+                        <p class="text-slate-500 font-medium">Architecting personalized knowledge systems through
+                            advanced LLM orchestration.</p>
+                    </div>
+
+                    <!-- Featured 02 -->
+                    <div class="md:col-span-5 order-2 md:order-1 text-right">
+                        <div class="serif-text text-8xl text-black/5 italic select-none">02</div>
+                        <h3 class="serif-text text-4xl italic leading-tight">POSTY AI <br> Generator</h3>
+                        <p class="text-slate-500 font-medium ml-auto max-w-xs">Optimizing professional brand authority
+                            via agentic workflow logic.</p>
+                    </div>
+                    <div class="md:col-span-7 order-1 md:order-2">
+                        <a href="projects/ai-document-processor.html"
+                            class="group block relative overflow-hidden rounded-[2rem] border-2 border-black aspect-video shadow-2xl transition-transform duration-700 hover:scale-[1.01]">
+                            <div class="w-full h-full bg-[#f4f1ea] flex items-center justify-center p-12">
+                                <span
+                                    class="text-[8rem] filter drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500">🤖</span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm flex items-center justify-center">
+                                <span
+                                    class="px-8 py-3 bg-white text-black font-bold rounded-full shadow-brutal border-2 border-black">Explore
+                                    Agentic Logic</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section id="about">
+                <div
+                    class="bg-white dark:bg-slate-900 border-2 border-black rounded-[24px] p-8 md:p-12 shadow-brutal relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 text-primary/10">
+                        <span class="material-symbols-rounded text-9xl">format_quote</span>
+                    </div>
+                    <div class="max-w-2xl relative z-10 space-y-6">
+                        <h2 class="serif-text text-4xl italic">About Me</h2>
+                        <p class="text-xl leading-relaxed text-slate-700 dark:text-slate-300">
+                            I’m a Computer Science undergraduate and web developer passionate about building
+                            intelligent,
+                            user-friendly applications. With hands-on experience in AI-powered web apps and automation
+                            workflows, I specialize in turning complex ideas into practical, efficient digital solutions
+                            using modern web technologies and AI tools.
+                        </p>
+                        <a href="about.html"
+                            class="flex items-center gap-2 font-bold hover:gap-4 transition-all text-primary">
+                            Read Full Story <span class="material-symbols-rounded">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="space-y-8 overflow-hidden group" id="skills">
+                <h2 class="serif-text text-4xl text-center italic">Tools of the Trade</h2>
+                <div class="relative w-full overflow-hidden py-4">
+                    <!-- Inner container for the scrolling animation -->
+                    <div class="inline-flex gap-4 animate-scroll whitespace-nowrap">
+                        <!-- First set of items -->
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Java</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Python</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">JavaScript</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">HTML</span>
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">CSS</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Bootstrap</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">SQL</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">n8n</span>
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Prompt
+                            Engineering</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Git</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">GitHub</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Figma</span>
+
+                        <!-- Duplicate set for seamless scrolling -->
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Java</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Python</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">JavaScript</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">HTML</span>
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">CSS</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Bootstrap</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">SQL</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">n8n</span>
+                        <span
+                            class="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Prompt
+                            Engineering</span>
+                        <span
+                            class="px-6 py-3 bg-primary text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Git</span>
+                        <span
+                            class="px-6 py-3 bg-coral text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">GitHub</span>
+                        <span
+                            class="px-6 py-3 bg-lavender text-black rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-lg">Figma</span>
+                    </div>
+                </div>
+            </section>
+            <section class="pb-20" id="contact">
+                <div
+                    class="bg-lavender border-2 border-black rounded-[24px] p-10 md:p-16 text-center shadow-brutal space-y-8">
+                    <h2 class="serif-text text-5xl md:text-7xl italic text-black">Let’s Build Something Together</h2>
+                    <p class="text-xl text-black/70 max-w-lg mx-auto font-medium">
+                        Currently open to new projects and full-time opportunities. Drop me a line and let's chat.
+                    </p>
+                    <div class="flex justify-center pt-4">
+                        <a class="bg-black text-white px-10 py-5 rounded-full font-bold text-xl shadow-brutal hover:bg-slate-800 transition-colors inline-flex items-center gap-3"
+                            href="contact.html">
+                            <span class="material-symbols-rounded">mail</span>
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+            </section>
+    </main>
+    <footer class="footer-dashboard">
+        <div class="footer-bg-text">RS</div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Brand & Status -->
+                <div class="col-span-12 md:col-span-4 space-y-8">
+                    <div class="space-y-2">
+                        <div class="monospaced">System Identity</div>
+                        <div class="text-4xl font-display tracking-tighter text-black">SHASHIDHAR REDDY</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm font-bold uppercase tracking-widest">
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Availability</div>
+                            <div class="flex items-center text-black"><span class="status-dot"></span>Active</div>
+                        </div>
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Clock.UTC</div>
+                            <div id="footer-clock" class="text-black">00:00:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Modules -->
+                <div class="col-span-12 md:col-span-5 grid grid-cols-2 gap-4 text-left">
+                    <div class="col-span-2 monospaced">Modules.Map</div>
+                    <a href="index.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">01</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            HOME</div>
+                    </a>
+                    <a href="work.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">02</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            WORK</div>
+                    </a>
+                    <a href="about.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">03</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            ABOUT</div>
+                    </a>
+                    <a href="contact.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">04</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            CONTACT</div>
+                    </a>
+                </div>
+
+                <!-- Terminal / Back to top -->
+                <div class="col-span-12 md:col-span-3 flex flex-col justify-between text-left">
+                    <div class="space-y-4">
+                        <div class="monospaced">Comms.Link</div>
+                        <div class="flex gap-4">
+                            <a href="https://www.linkedin.com/in/rukkamolla-shashidhar-reddy/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="LinkedIn">LI</a>
+                            <a href="https://github.com/Shashidhar99github" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="GitHub">GH</a>
+                            <a href="https://twitter.com/ShashidharReddy" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Twitter">TW</a>
+                            <a href="https://in.pinterest.com/GoldenDays2023/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Pinterest">PT</a>
+                        </div>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                        class="w-full mt-8 py-4 bg-mint text-black font-black uppercase tracking-widest text-xs hover:bg-white transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        System.Reset (↑)
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="mt-24 pt-8 border-t-2 border-black flex flex-col md:flex-row items-center justify-between monospaced text-[9px] opacity-70">
+                <div>© 2026 RUKKAMOLLA SHASHIDHAR REDDY. NO RIGHTS RESERVED.</div>
+                <div>ENHANCED_UX_PROTOCOL_v4.0.5</div>
+                <div>LOC: 17.3850° N, 78.4867° E</div>
+            </div>
+        </div>
+    </footer>
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md md:hidden z-50">
+        <div
+            class="bg-lavender/90 backdrop-blur-md border-2 border-black rounded-full h-16 flex items-center justify-around px-6 shadow-brutal">
+            <a class="p-2 text-black" href="index.html"><span class="material-symbols-rounded">home</span></a>
+            <a class="p-2 text-black" href="work.html"><span class="material-symbols-rounded">grid_view</span></a>
+            <div
+                class="w-12 h-12 bg-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center -mt-6">
+                <span class="font-display text-xl leading-none pt-1">RS</span>
+            </div>
+            <a class="p-2 text-black" href="about.html"><span class="material-symbols-rounded">person</span></a>
+            <a class="p-2 text-black" href="contact.html"><span class="material-symbols-rounded">chat</span></a>
+        </div>
+    </div>
+
+    <!-- Custom Hand Cursor -->
+    <div id="custom-cursor">
+        <img id="cursor-img" src="assets/cursors/hand-open.svg" alt="" />
+    </div>
+
+    <script>
+        // Preloader Logic
+        // MacOS / Bento Boot Animation Logic
+        window.addEventListener('load', () => {
+            const bootScreen = document.getElementById('boot-screen');
+
+            // 1. Session Storage Check
+            if (sessionStorage.getItem('booted')) {
+                bootScreen.style.display = 'none';
+                return;
+            }
+            // Lock Scroll
+            document.body.style.overflow = 'hidden';
+
+            // 2. Simulate Load Time (since animation is continuous)
+            setTimeout(() => {
+                finishBoot();
+            }, 2000); // Run animation for 2 seconds
+
+            function finishBoot() {
+                bootScreen.style.opacity = '0';
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                    document.body.style.overflow = '';
+                    sessionStorage.setItem('booted', 'true');
+                }, 800);
+            }
+        });
+
+        const cursor = document.getElementById('custom-cursor');
+        const cursorImg = document.getElementById('cursor-img');
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        function animate() {
+            let distX = mouseX - cursorX;
+            let distY = mouseY - cursorY;
+            cursorX = cursorX + distX * 0.2;
+            cursorY = cursorY + distY * 0.2;
+            cursor.style.transform = `translate3d(${cursorX - 12}px, ${cursorY - 12}px, 0)`;
+            requestAnimationFrame(animate);
+        }
+
+        // Initialize animation loop
+        animate();
+
+        // Footer Clock Logic
+        function updateClock() {
+            const clockElement = document.getElementById('footer-clock');
+            if (clockElement) {
+                const now = new Date();
+                const hours = String(now.getUTCHours()).padStart(2, '0');
+                const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+                const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+                clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const interactiveElements = 'a, button, .shadow-brutal, [role="button"], .system-module';
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.add('hover');
+                cursorImg.src = 'assets/cursors/hand-pointer.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.remove('hover');
+                cursorImg.src = 'assets/cursors/hand-open.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'flex';
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('click');
+            cursorImg.src = 'assets/cursors/hand-closed.svg';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('click');
+            const isHovering = document.querySelector(interactiveElements + ':hover');
+            cursorImg.src = isHovering ? 'assets/cursors/hand-pointer.svg' : 'assets/cursors/hand-open.svg';
+        });
+    </script>
+</body>
+
+</html>

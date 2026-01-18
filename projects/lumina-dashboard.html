@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Learning Path Generator - Project Overview</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&family=Inter:wght@300;400;500;600&family=Pinyon+Script&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00D8B4",
+                        coral: "#FF8A8A",
+                        lavender: "#C5BFFF",
+                        mint: "#00D8B4",
+                        "background-light": "#F8F5EE",
+                        "background-dark": "#121212",
+                        cream: "#FFFDF9",
+                    },
+                    fontFamily: {
+                        display: ["Instrument Serif", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "20px",
+                        "xl": "24px",
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        * {
+            cursor: none !important;
+        }
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            z-index: 99999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+        #cursor-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.15s ease-out;
+        }
+        #custom-cursor.hover #cursor-img {
+            transform: scale(1.5);
+        }
+        #custom-cursor.click #cursor-img {
+            transform: scale(0.8);
+        }
+        input:hover, textarea:hover {
+            cursor: text !important;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .serif-text {
+            font-family: 'Instrument Serif', serif;
+        }
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+        /* Click effect for 3D shadow elements */
+        .shadow-brutal {
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+        .shadow-brutal:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        /* Light Mode Technical Dashboard Footer */
+        .footer-dashboard {
+            background: #F8F5EE;
+            color: #000000;
+            border-top: 2px solid #000000 !important;
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .footer-bg-text {
+            position: absolute;
+            bottom: -50px;
+            right: -20px;
+            font-size: 30vw;
+            line-height: 0.8;
+            font-family: 'Anton', sans-serif;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+        }
+
+        .system-module {
+            border: 2px solid #000000;
+            padding: 1.5rem;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .system-module:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+            background: #F2F0ED;
+        }
+
+        .system-module:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00D8B4;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px rgba(0, 216, 180, 0.5);
+            animation: pulse-mint 2s infinite;
+        }
+
+        @keyframes pulse-mint {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .monospaced {
+            font-family: 'Inter', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-black/5 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="flex flex-col group">
+                <span class="text-2xl font-display leading-none tracking-tighter">RS</span>
+                <span class="text-[10px] uppercase tracking-widest font-semibold mt-1">Shashidhar Reddy</span>
+            </a>
+            <div class="hidden md:flex items-center gap-12 text-[11px] font-bold tracking-[0.2em] uppercase">
+                <a class="hover:opacity-50 transition-opacity" href="../index.html">HOME</a>
+                <a class="hover:opacity-50 transition-opacity" href="../about.html">ABOUT</a>
+                <a class="hover:opacity-50 transition-opacity" href="../work.html">PROJECTS</a>
+                <a class="hover:opacity-50 transition-opacity" href="../resume.html">RESUME</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a class="bg-black text-white px-8 py-3 text-[11px] font-bold tracking-widest uppercase hover:scale-105 transition-transform active:scale-95 shadow-brutal border-2 border-black"
+                    href="../contact.html">Contact</a>
+            </div>
+            <!-- Hamburger Removed -->
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-24">
+        <section class="text-center space-y-8 pt-6">
+            <div class="space-y-4">
+                <h1 class="serif-text text-6xl md:text-8xl leading-none italic">Learning Path Generator</h1>
+                <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    The Learning Path Generator is an AI-powered tool designed to help users create personalized
+                    learning paths based on their interests and goals.
+                </p>
+            </div>
+            <div class="relative group">
+                <div
+                    class="absolute inset-0 bg-primary rounded-[20px] blur-3xl opacity-10 group-hover:opacity-20 transition-opacity">
+                </div>
+                <div
+                    class="relative bg-white dark:bg-slate-800 border-2 border-black shadow-brutal rounded-[20px] overflow-hidden aspect-video">
+                    <img alt="Learning Path Generator Mockup" class="w-full h-full object-cover"
+                        src="../assets/images/learning-path-hero.png" />
+                </div>
+            </div>
+        </section>
+        <section class="bg-white dark:bg-slate-900 border-2 border-black rounded-[20px] shadow-brutal p-8 md:p-10">
+            <div class="space-y-6">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Tools &amp; Technologies
+                        Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-lavender/30 text-lavender-700 dark:text-lavender-300 border border-black/10 rounded-full text-sm font-semibold">Gemini
+                            AI API</span>
+                        <span
+                            class="px-3 py-1 bg-coral/30 text-coral-700 dark:text-coral-300 border border-black/10 rounded-full text-sm font-semibold">Pipedream
+                            MCP Servers</span>
+                        <span
+                            class="px-3 py-1 bg-mint/30 text-emerald-700 dark:text-emerald-300 border border-black/10 rounded-full text-sm font-semibold">YouTube
+                            Data API</span>
+                        <span class="px-3 py-1 bg-slate-200 dark:bg-slate-700 rounded-full text-sm font-semibold">Google
+                            Drive API</span>
+                        <span
+                            class="px-3 py-1 bg-lavender/30 text-lavender-700 dark:text-lavender-300 border border-black/10 rounded-full text-sm font-semibold">Notion
+                            API</span>
+                        <span
+                            class="px-3 py-1 bg-coral/30 text-coral-700 dark:text-coral-300 border border-black/10 rounded-full text-sm font-semibold">Python</span>
+                        <span
+                            class="px-3 py-1 bg-mint/30 text-emerald-700 dark:text-emerald-300 border border-black/10 rounded-full text-sm font-semibold">Streamlit</span>
+                        <span class="px-3 py-1 bg-slate-200 dark:bg-slate-700 rounded-full text-sm font-semibold">Cursor
+                            IDE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-cream dark:bg-slate-800/50 border-2 border-black rounded-[24px] p-8 md:p-12 space-y-6">
+            <h2 class="serif-text text-4xl italic">What It Does</h2>
+            <div class="space-y-4 text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+                <ul class="space-y-3 list-disc list-inside">
+                    <li>Uses <strong>Gemini AI</strong> to understand user queries and recommend structured learning
+                        paths.</li>
+                    <li>Automatically fetches curated <strong>YouTube content</strong> using YouTube Data APIs via
+                        Pipedream MCP Servers.</li>
+                    <li>Saves generated learning paths to the user’s <strong>Google Drive</strong> and <strong>Notion
+                            Workspace</strong>.</li>
+                </ul>
+            </div>
+        </section>
+        <section class="space-y-8">
+            <h2 class="serif-text text-4xl italic">Features</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-start gap-4 p-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-black text-lg">target</span>
+                    </div>
+                    <p class="font-medium text-lg">Personalized learning based on any topic or skill.</p>
+                </div>
+                <div class="flex items-start gap-4 p-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center shrink-0 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-black text-lg">movie</span>
+                    </div>
+                    <p class="font-medium text-lg">Automatically fetches relevant YouTube videos.</p>
+                </div>
+                <div class="flex items-start gap-4 p-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-coral flex items-center justify-center shrink-0 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-black text-lg">upload_file</span>
+                    </div>
+                    <p class="font-medium text-lg">One-click export to Google Drive or Notion.</p>
+                </div>
+                <div class="flex items-start gap-4 p-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-black text-lg">psychology</span>
+                    </div>
+                    <p class="font-medium text-lg">Smart and adaptive using Gemini AI's natural language capabilities.
+                    </p>
+                </div>
+                <div class="flex items-start gap-4 p-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-mint flex items-center justify-center shrink-0 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-black text-lg">bolt</span>
+                    </div>
+                    <p class="font-medium text-lg">Fast, user-friendly interface built with Streamlit.</p>
+                </div>
+            </div>
+        </section>
+        <section class="space-y-10">
+            <div class="space-y-4">
+                <h2 class="serif-text text-4xl italic">Who Is It For?</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-coral p-8 rounded-[20px] border-2 border-black shadow-brutal space-y-4">
+                        <span class="material-symbols-rounded text-3xl">school</span>
+                        <h3 class="text-xl font-bold">Students</h3>
+                        <p class="text-black/70 font-medium">Looking to structure self-learning effectively.</p>
+                    </div>
+                    <div class="bg-lavender p-8 rounded-[20px] border-2 border-black shadow-brutal space-y-4">
+                        <span class="material-symbols-rounded text-3xl">work</span>
+                        <h3 class="text-xl font-bold">Professionals</h3>
+                        <p class="text-black/70 font-medium">Upskilling in tech, design, marketing, and more.</p>
+                    </div>
+                    <div class="bg-primary p-8 rounded-[20px] border-2 border-black shadow-brutal space-y-4">
+                        <span class="material-symbols-rounded text-3xl">video_library</span>
+                        <h3 class="text-xl font-bold">Content Creators</h3>
+                        <p class="text-black/70 font-medium">Building structured guides and playlists.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-black dark:bg-slate-900 text-white rounded-[24px] p-10 md:p-16 relative overflow-hidden">
+            <div class="relative z-10 space-y-6 text-center">
+                <h2 class="serif-text text-4xl italic">Why It Matters</h2>
+                <p class="text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                    Learning can be overwhelming without structure. This tool brings automation and intelligence
+                    together to streamline your educational journey — by letting AI do the heavy lifting in content
+                    curation and organization.
+                </p>
+            </div>
+        </section>
+        <section class="flex flex-col sm:flex-row justify-center gap-4">
+            <a class="bg-white dark:bg-slate-800 border-2 border-black px-10 py-5 rounded-full font-bold text-xl shadow-brutal hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+                href="https://github.com/Shashidhar99github/Learning-Path-Generator">
+                <span class="material-symbols-rounded text-black font-bold text-lg">&lt;/&gt;</span>
+                View Source
+            </a>
+        </section>
+        <section class="pt-12 border-t-2 border-black/10">
+            <a class="group block p-8 bg-lavender/20 dark:bg-slate-800/40 border-2 border-dashed border-black/20 rounded-[24px] hover:border-black transition-colors"
+                href="ai-document-processor.html">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-2">Next Project</p>
+                        <h3 class="serif-text text-4xl italic group-hover:text-primary transition-colors">POSTY -
+                            LinkedIn Post Generator</h3>
+                    </div>
+                    <span
+                        class="material-symbols-rounded text-4xl group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+        </section>
+        <section class="pb-20" id="contact">
+            <div
+                class="bg-primary border-2 border-black rounded-[24px] p-10 md:p-16 text-center shadow-brutal space-y-8">
+                <h2 class="serif-text text-5xl md:text-7xl italic text-black">Interested in working together?</h2>
+                <p class="text-xl text-black/70 max-w-lg mx-auto font-medium">
+                    Let's discuss how we can bring your next digital project to life.
+                </p>
+                <div class="flex justify-center pt-4">
+                    <a class="bg-black text-white px-10 py-5 rounded-full font-bold text-xl shadow-brutal hover:bg-slate-800 transition-colors inline-flex items-center gap-3"
+                        href="../contact.html">
+                        <span class="material-symbols-rounded">mail</span>
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer-dashboard">
+        <div class="footer-bg-text">RS</div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Brand & Status -->
+                <div class="col-span-12 md:col-span-4 space-y-8">
+                    <div class="space-y-2">
+                        <div class="monospaced">System Identity</div>
+                        <div class="text-4xl font-display tracking-tighter text-black">SHASHIDHAR REDDY</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm font-bold uppercase tracking-widest">
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Availability</div>
+                            <div class="flex items-center text-black"><span class="status-dot"></span>Active</div>
+                        </div>
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Clock.UTC</div>
+                            <div id="footer-clock" class="text-black">00:00:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Modules -->
+                <div class="col-span-12 md:col-span-5 grid grid-cols-2 gap-4 text-left">
+                    <div class="col-span-2 monospaced">Modules.Map</div>
+                    <a href="../index.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">01</div>
+                        <div
+                            class="font-bold text-black group-hover:text-primary transition-colors underline decoration-black/10">
+                            HOME</div>
+                    </a>
+                    <a href="../work.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">02</div>
+                        <div
+                            class="font-bold text-black group-hover:text-primary transition-colors underline decoration-black/10">
+                            WORK</div>
+                    </a>
+                    <a href="../about.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">03</div>
+                        <div
+                            class="font-bold text-black group-hover:text-primary transition-colors underline decoration-black/10">
+                            ABOUT</div>
+                    </a>
+                    <a href="../contact.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">04</div>
+                        <div
+                            class="font-bold text-black group-hover:text-primary transition-colors underline decoration-black/10">
+                            CONTACT</div>
+                    </a>
+                </div>
+
+                <!-- Terminal / Back to top -->
+                <div class="col-span-12 md:col-span-3 flex flex-col justify-between text-left">
+                    <div class="space-y-4">
+                        <div class="monospaced">Comms.Link</div>
+                        <div class="flex gap-4">
+                            <a href="https://www.linkedin.com/in/rukkamolla-shashidhar-reddy/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="LinkedIn">LI</a>
+                            <a href="https://github.com/Shashidhar99github" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="GitHub">GH</a>
+                            <a href="https://twitter.com/ShashidharReddy" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Twitter">TW</a>
+                            <a href="https://in.pinterest.com/GoldenDays2023/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Pinterest">PT</a>
+                        </div>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                        class="w-full mt-8 py-4 bg-mint text-black font-black uppercase tracking-widest text-xs hover:bg-white transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        System.Reset (↑)
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="mt-24 pt-8 border-t-2 border-black flex flex-col md:flex-row items-center justify-between monospaced text-[9px] opacity-70">
+                <div>© 2026 RUKKAMOLLA SHASHIDHAR REDDY. NO RIGHTS RESERVED.</div>
+                <div>ENHANCED_UX_PROTOCOL_v4.0.5</div>
+                <div>LOC: 17.3850° N, 78.4867° E</div>
+            </div>
+        </div>
+    </footer>
+    <!-- Mobile Bottom Navigation -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md md:hidden z-50">
+        <div
+            class="bg-lavender/90 backdrop-blur-md border-2 border-black rounded-full h-16 flex items-center justify-around px-6 shadow-brutal">
+            <a class="p-2 text-black" href="../index.html"><span class="material-symbols-rounded">home</span></a>
+            <a class="font-bold underline" href="../work.html">All Projects</a>
+            <div
+                class="w-12 h-12 bg-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center -mt-6">
+                <span class="font-display text-xl leading-none pt-1">RS</span>
+            </div>
+            <a class="p-2 text-black" href="../about.html"><span class="material-symbols-rounded">person</span></a>
+            <a class="p-2 text-black" href="../contact.html"><span class="material-symbols-rounded">chat</span></a>
+        </div>
+    </div>
+
+    <!-- Custom Hand Cursor -->
+    <div id="custom-cursor">
+        <img id="cursor-img" src="../assets/cursors/hand-open.svg" alt="" />
+    </div>
+
+    <script>
+
+
+        const cursor = document.getElementById('custom-cursor');
+        const cursorImg = document.getElementById('cursor-img');
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            let distX = mouseX - cursorX, distY = mouseY - cursorY;
+            cursorX = cursorX + distX * 0.2;
+            cursorY = cursorY + distY * 0.2;
+            cursor.style.transform = `translate3d(${cursorX - 12}px, ${cursorY - 12}px, 0)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const interactiveElements = 'a, button, .shadow-brutal, [role="button"], .system-module';
+        // Footer Clock Logic
+        function updateClock() {
+            const clockElement = document.getElementById('footer-clock');
+            if (clockElement) {
+                const now = new Date();
+                const hours = String(now.getUTCHours()).padStart(2, '0');
+                const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+                const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+                clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.add('hover');
+                cursorImg.src = '../assets/cursors/hand-pointer.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.remove('hover');
+                cursorImg.src = '../assets/cursors/hand-open.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'flex';
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('click');
+            cursorImg.src = '../assets/cursors/hand-closed.svg';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('click');
+            const isHovering = document.querySelector(interactiveElements + ':hover');
+            cursorImg.src = isHovering ? '../assets/cursors/hand-pointer.svg' : '../assets/cursors/hand-open.svg';
+        });
+    </script>
+</body>
+
+</html>

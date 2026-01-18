@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rukkamolla Shashidhar Reddy</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23000000%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2250%22 fill=%22%23ffffff%22 text-anchor=%22middle%22 dy=%22.35em%22 font-weight=%22bold%22>RS</text></svg>">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&family=Inter:wght@300;400;500;600&family=Pinyon+Script&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00D8B4",
+                        coral: "#FF8A8A",
+                        lavender: "#C5BFFF",
+                        mint: "#00D8B4",
+                        "background-light": "#F8F5EE",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Instrument Serif", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "20px",
+                        "xl": "24px",
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05)',
+                        'diffused': '0 20px 50px -12px rgba(0, 0, 0, 0.08)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        * {
+            cursor: none !important;
+        }
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            z-index: 99999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+        #cursor-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.15s ease-out;
+        }
+        #custom-cursor.hover #cursor-img {
+            transform: scale(1.5);
+        }
+        #custom-cursor.click #cursor-img {
+            transform: scale(0.8);
+        }
+        input:hover, textarea:hover {
+            cursor: text !important;
+        }
+        @layer base {
+            body {
+                @apply font-sans bg-background-light text-slate-900 transition-colors duration-300;
+            }
+            .serif-text {
+                @apply font-display italic;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+        /* Click effect for 3D shadow elements */
+        .shadow-brutal {
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+        .shadow-brutal:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        /* Light Mode Technical Dashboard Footer */
+        .footer-dashboard {
+            background: #F8F5EE;
+            color: #000000;
+            border-top: 2px solid #000000 !important;
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .footer-bg-text {
+            position: absolute;
+            bottom: -50px;
+            right: -20px;
+            font-size: 30vw;
+            line-height: 0.8;
+            font-family: 'Anton', sans-serif;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+        }
+
+        .system-module {
+            border: 2px solid #000000;
+            padding: 1.5rem;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .system-module:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+            background: #F2F0ED;
+        }
+
+        .system-module:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00D8B4;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px rgba(0, 216, 180, 0.5);
+            animation: pulse-mint 2s infinite;
+        }
+
+        @keyframes pulse-mint {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .monospaced {
+            font-family: 'Inter', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-black/5 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex flex-col group">
+                <span class="text-2xl font-display leading-none tracking-tighter">RS</span>
+                <span class="text-[10px] uppercase tracking-widest font-semibold mt-1">Shashidhar Reddy</span>
+            </a>
+            <div class="hidden md:flex items-center gap-12 text-[11px] font-bold tracking-[0.2em] uppercase">
+                <a class="hover:opacity-50 transition-opacity" href="index.html">HOME</a>
+                <a class="hover:opacity-50 transition-opacity" href="about.html">ABOUT</a>
+                <a class="hover:opacity-50 transition-opacity" href="work.html">PROJECTS</a>
+                <a class="hover:opacity-50 transition-opacity" href="resume.html">RESUME</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a class="bg-black text-white px-8 py-3 text-[11px] font-bold tracking-widest uppercase hover:scale-105 transition-transform active:scale-95 shadow-brutal border-2 border-black"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- Hamburger Removed -->
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-6 py-16 md:py-24 space-y-20">
+        <header class="text-center space-y-6">
+            <h1 class="serif-text text-6xl md:text-8xl leading-tight">Let’s Connect</h1>
+            <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Have a project in mind or just want to say hi? I’m always open to discussing new opportunities, creative
+                ideas, or visions to be part of your next big thing.
+            </p>
+        </header>
+        <section class="max-w-4xl mx-auto py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- LinkedIn -->
+                <a class="system-module group flex flex-col items-center text-center space-y-4"
+                    href="https://www.linkedin.com/in/rukkamolla-shashidhar-reddy/" target="_blank">
+                    <div
+                        class="w-16 h-16 bg-lavender/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-indigo-600 text-4xl">link</span>
+                    </div>
+                    <div>
+                        <div class="monospaced text-xs mb-1">Professional.Net</div>
+                        <span class="text-xl font-bold text-slate-800">LinkedIn</span>
+                    </div>
+                </a>
+
+                <!-- GitHub -->
+                <a class="system-module group flex flex-col items-center text-center space-y-4"
+                    href="https://github.com/Shashidhar99github" target="_blank">
+                    <div
+                        class="w-16 h-16 bg-mint/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-teal-600 text-4xl">terminal</span>
+                    </div>
+                    <div>
+                        <div class="monospaced text-xs mb-1">Source.Logic</div>
+                        <span class="text-xl font-bold text-slate-800">GitHub</span>
+                    </div>
+                </a>
+
+                <!-- Email Directly -->
+                <a class="system-module group flex flex-col items-center text-center space-y-4"
+                    href="mailto:shashireddy99124@gmail.com">
+                    <div
+                        class="w-16 h-16 bg-coral/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-rose-600 text-4xl">alternate_email</span>
+                    </div>
+                    <div>
+                        <div class="monospaced text-xs mb-1">Direct.Comms</div>
+                        <span class="text-xl font-bold text-slate-800">Email Me</span>
+                    </div>
+                </a>
+
+                <!-- Twitter / X -->
+                <a class="system-module group flex flex-col items-center text-center space-y-4"
+                    href="https://x.com/Shashid24514435" target="_blank">
+                    <div
+                        class="w-16 h-16 bg-sky-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-sky-600 text-4xl">campaign</span>
+                    </div>
+                    <div>
+                        <div class="monospaced text-xs mb-1">Social.Stream</div>
+                        <span class="text-xl font-bold text-slate-800">Twitter / X</span>
+                    </div>
+                </a>
+
+                <!-- Resume -->
+                <a class="system-module group flex flex-col items-center text-center space-y-4" href="resume.html">
+                    <div
+                        class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="material-symbols-rounded text-slate-600 text-4xl">description</span>
+                    </div>
+                    <div>
+                        <div class="monospaced text-xs mb-1">Pro.History</div>
+                        <span class="text-xl font-bold text-slate-800">View Resume</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="flex justify-center">
+            <div
+                class="px-6 py-3 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm text-sm font-medium text-slate-500 flex items-center gap-3">
+                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                Typically responds within 24–48 hours
+            </div>
+        </section>
+        <section class="text-center space-y-8 pb-12">
+            <p class="text-lg text-slate-500 italic">Not ready to talk yet? Feel free to explore more of my work.</p>
+            <a class="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-slate-200 dark:border-slate-800 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                href="index.html">
+                <span class="material-symbols-rounded text-sm">arrow_back</span>
+                Back to Home
+            </a>
+        </section>
+    </main>
+    <footer class="footer-dashboard">
+        <div class="footer-bg-text">RS</div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Brand & Status -->
+                <div class="col-span-12 md:col-span-4 space-y-8">
+                    <div class="space-y-2">
+                        <div class="monospaced">System Identity</div>
+                        <div class="text-4xl font-display tracking-tighter text-black">SHASHIDHAR REDDY</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm font-bold uppercase tracking-widest">
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Availability</div>
+                            <div class="flex items-center text-black"><span class="status-dot"></span>Active</div>
+                        </div>
+                        <div class="p-4 border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div class="monospaced mb-2 text-[8px]">Clock.UTC</div>
+                            <div id="footer-clock" class="text-black">00:00:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Modules -->
+                <div class="col-span-12 md:col-span-5 grid grid-cols-2 gap-4 text-left">
+                    <div class="col-span-2 monospaced">Modules.Map</div>
+                    <a href="index.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">01</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            HOME</div>
+                    </a>
+                    <a href="work.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">02</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            WORK</div>
+                    </a>
+                    <a href="about.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">03</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            ABOUT</div>
+                    </a>
+                    <a href="contact.html" class="system-module group">
+                        <div class="text-xs text-slate-500 mb-1">04</div>
+                        <div
+                            class="font-bold text-black group-hover:text-mint transition-colors underline decoration-black/10">
+                            CONTACT</div>
+                    </a>
+                </div>
+
+                <!-- Terminal / Back to top -->
+                <div class="col-span-12 md:col-span-3 flex flex-col justify-between text-left">
+                    <div class="space-y-4">
+                        <div class="monospaced">Comms.Link</div>
+                        <div class="flex gap-4">
+                            <a href="https://www.linkedin.com/in/rukkamolla-shashidhar-reddy/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="LinkedIn">LI</a>
+                            <a href="https://github.com/Shashidhar99github" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="GitHub">GH</a>
+                            <a href="https://twitter.com/ShashidharReddy" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Twitter">TW</a>
+                            <a href="https://in.pinterest.com/GoldenDays2023/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-all text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                                title="Pinterest">PT</a>
+                        </div>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                        class="w-full mt-8 py-4 bg-mint text-black font-black uppercase tracking-widest text-xs hover:bg-white transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        System.Reset (↑)
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="mt-24 pt-8 border-t-2 border-black flex flex-col md:flex-row items-center justify-between monospaced text-[9px] opacity-70">
+                <div>© 2026 RUKKAMOLLA SHASHIDHAR REDDY. NO RIGHTS RESERVED.</div>
+                <div>ENHANCED_UX_PROTOCOL_v4.0.5</div>
+                <div>LOC: 17.3850° N, 78.4867° E</div>
+            </div>
+        </div>
+    </footer>
+    <!-- Mobile Bottom Navigation -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md md:hidden z-50">
+        <div
+            class="bg-lavender/90 backdrop-blur-md border-2 border-black rounded-full h-16 flex items-center justify-around px-6 shadow-brutal">
+            <a class="p-2 text-black" href="index.html"><span class="material-symbols-rounded">home</span></a>
+            <a class="p-2 text-black" href="work.html"><span class="material-symbols-rounded">grid_view</span></a>
+            <div
+                class="w-12 h-12 bg-white rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center -mt-6">
+                <span class="font-display text-xl leading-none pt-1">RS</span>
+            </div>
+            <a class="p-2 text-black" href="about.html"><span class="material-symbols-rounded">person</span></a>
+            <a class="p-2 text-black" href="contact.html"><span class="material-symbols-rounded">chat</span></a>
+        </div>
+    </div>
+
+    <!-- Custom Hand Cursor -->
+    <div id="custom-cursor">
+        <img id="cursor-img" src="assets/cursors/hand-open.svg" alt="" />
+    </div>
+
+    <script>
+
+
+        const cursor = document.getElementById('custom-cursor');
+        const cursorImg = document.getElementById('cursor-img');
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            let distX = mouseX - cursorX, distY = mouseY - cursorY;
+            cursorX = cursorX + distX * 0.2;
+            cursorY = cursorY + distY * 0.2;
+            cursor.style.transform = `translate3d(${cursorX - 12}px, ${cursorY - 12}px, 0)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const interactiveElements = 'a, button, .shadow-brutal, [role="button"], .system-module';
+        // Footer Clock Logic
+        function updateClock() {
+            const clockElement = document.getElementById('footer-clock');
+            if (clockElement) {
+                const now = new Date();
+                const hours = String(now.getUTCHours()).padStart(2, '0');
+                const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+                const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+                clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.add('hover');
+                cursorImg.src = 'assets/cursors/hand-pointer.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest(interactiveElements)) {
+                cursor.classList.remove('hover');
+                cursorImg.src = 'assets/cursors/hand-open.svg';
+            }
+            if (e.target.closest('input, textarea')) {
+                cursor.style.display = 'flex';
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('click');
+            cursorImg.src = 'assets/cursors/hand-closed.svg';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('click');
+            const isHovering = document.querySelector(interactiveElements + ':hover');
+            cursorImg.src = isHovering ? 'assets/cursors/hand-pointer.svg' : 'assets/cursors/hand-open.svg';
+        });
+    </script>
+</body>
+
+</html>
